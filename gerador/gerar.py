@@ -425,7 +425,7 @@ def hero():
     s = Svg('hero', W, H, '3hic',
             'Tela de bloqueio de iPhone, escura e azul, com vidro. No lugar do relógio, "3hic" em letras de vidro; '
             'em cima, "sempre aprendendo, sempre construindo."; dos lados, na vertical, 学び続ける e 作り続ける '
-            '(continuar aprendendo, continuar construindo); embaixo, dois botões redondos de vidro, com 三 e 日.')
+            '(continuar aprendendo, continuar construindo); embaixo, dois botões redondos de vidro: o 三 e a câmera.')
     s.t('9:41', 54, 35, 16, peso=600)
     s.add('<rect x="300" y="12" width="120" height="35" rx="17.5" fill="#000"/>'          # Dynamic Island
           '<circle cx="402" cy="29.5" r="5.2" fill="#0B0E16"/>'
@@ -435,9 +435,11 @@ def hero():
     for i, (a, b) in enumerate(zip('学び続ける', '作り続ける')):
         s.t(a, 62, 98 + i * 22, 16, cor=CINZA, op=.5, ancora='middle')
         s.t(b, 658, 98 + i * 22, 16, cor=CINZA, op=.5, ancora='middle')
-    for cx, letra in ((62, '三'), (658, '日')):   # no lugar da lanterna e da câmera
+    for cx in (62, 658):                           # os botões da lanterna e da câmera
         s.vidro(('circ', cx, 222, 22), lente=4)
-        s.t(letra, cx, 228.5, 17, op=.95, ancora='middle')
+    s.t('三', 62, 228.5, 17, op=.95, ancora='middle')  # o carimbo do tema antigo, no lugar da lanterna
+    traco(s, 'M650 218.5a3 3 0 0 1 3-3h1.6l1.4-2h4l1.4 2h1.6a3 3 0 0 1 3 3v7.5a3 3 0 0 1-3 3h-10a3 3 0 0 1-3-3z', 1.7)
+    s.add('<circle cx="658" cy="222.3" r="3.3" fill="none" stroke="#fff" stroke-width="1.7"/>')
     s.add('<rect x="293" y="245" width="134" height="5" rx="2.5" fill="#fff" fill-opacity=".85"/>')   # barra de início
     return s
 
